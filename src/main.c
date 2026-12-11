@@ -47,7 +47,7 @@ typedef struct {
 
 /* This function runs once at startup. */
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]){
-    app_state *state = malloc(sizeof(app_state));
+    app_state *state = calloc(1, sizeof(app_state));
     *appstate = state;
     state->last_tick = SDL_GetTicks();
     state->elapsed_time = 0.0f;
