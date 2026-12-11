@@ -16,6 +16,7 @@ spaceship* create_spaceship(float x, float y, float* points, int point_num, int 
     new_ship->speed = PLAYER_SPEED;
     new_ship->width = width;
     new_ship->health = health;
+    new_ship->invincibility_frames = 0;
     return new_ship;
 }
 

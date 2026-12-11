@@ -47,7 +47,7 @@ typedef struct {
 
 /* This function runs once at startup. */
 SDL_AppResult SDL_AppInit(void **appstate, int argc, char *argv[]){
-    app_state *state = calloc(1, sizeof(app_state));
+    app_state *state = malloc(sizeof(app_state));
     *appstate = state;
     state->last_tick = SDL_GetTicks();
     state->elapsed_time = 0.0f;
@@ -217,11 +217,14 @@ void SDL_AppQuit(void *appstate, SDL_AppResult result) {
     app_state *state = (app_state *)appstate;
     (void)result;
     free_spaceship(state->ship);
+    TTF_DestroyText(state->score_label);
+    TTF_DestroyText(state->score_value);
+    TTF_DestroyText(state->health_label);
+    TTF_DestroyText(state->health_value);
+    TTF_DestroyRendererTextEngine(state->engine);
+    TTF_CloseFont(state->font);
     SDL_DestroyRenderer(state->renderer);
     SDL_DestroyWindow(state->window);
-    if (state->font) {
-        TTF_CloseFont(state->font);
-    }
     free(state);
     TTF_Quit();
     SDL_Quit();
