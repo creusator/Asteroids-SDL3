@@ -1,6 +1,5 @@
 #include "spaceship.h"
 #include "constants.h"
-#include <SDL3/SDL.h>
 #include <stdlib.h>
 
 static float default_shape[6] = {0.0, -20.0, 20.0, 10.0, -20.0, 10.0};
@@ -16,7 +15,7 @@ spaceship* create_spaceship(float x, float y, float* points, int point_num, int 
     new_ship->speed = PLAYER_SPEED;
     new_ship->width = width;
     new_ship->health = health;
-    new_ship->invincibility_frames = 0;
+    new_ship->invincibility_frames = 0; //0 = ship can be damaged; >= 0 ship is invincible for int frames
     return new_ship;
 }
 

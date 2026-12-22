@@ -8,6 +8,5 @@
 #define MAX_PROJECTILES 100
 #define PLAYER_SPEED 2
 #define PROJECTILE_SPEED 10
-#define PROJECTILE_DAMAGE 1
 
 #endif

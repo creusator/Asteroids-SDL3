@@ -1,7 +1,7 @@
 #ifndef SPACESHIP_H
 #define SPACESHIP_H
 
-#include <SDL3/SDL.h>
+#include <stdbool.h>
 
 typedef struct {
     float coord_x, coord_y;

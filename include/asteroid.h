@@ -1,7 +1,6 @@
 #ifndef ASTEROID_H
 #define ASTEROID_H
 
-#include <SDL3/SDL.h>
 #include "constants.h"
 
 #define MAX_ASTEROID_POINTS 20
@@ -39,7 +38,5 @@ void wrap_asteroid(asteroid *asteroid);
 void wrap_asteroid_array(asteroid_array *array);
 
 void destroy_asteroid(asteroid_array *array, int index);
-
-void display_asteroid_array(SDL_Renderer *renderer, asteroid_array *array);
 
 #endif

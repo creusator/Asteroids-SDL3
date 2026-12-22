@@ -1,5 +1,4 @@
 #include "constants.h"
-#include "renderer.h"
 #include "asteroid.h"
 #include <stdlib.h>
 
@@ -74,19 +73,11 @@ void destroy_asteroid(asteroid_array *array, int index) {
     array->asteroids[index] = array->asteroids[array->asteroid_num - 1];
     array->asteroid_num--;
     if (removed_asteroid.size == ASTEROID_LARGE) {
-        if (array->asteroid_num < MAX_ASTEROIDS) {
+        if (array->asteroid_num+2 < MAX_ASTEROIDS) { //Ajout de deux asteroids ayant des directions opposés
             array->asteroids[array->asteroid_num] = create_asteroid(removed_asteroid.coord_x, removed_asteroid.coord_y, removed_asteroid.vel_x+0.1, removed_asteroid.vel_y, asteroid2.points, ASTEROID_MEDIUM);
             array->asteroid_num++;
-        }
-        if (array->asteroid_num < MAX_ASTEROIDS) {
             array->asteroids[array->asteroid_num] = create_asteroid(removed_asteroid.coord_x, removed_asteroid.coord_y, -removed_asteroid.vel_x-0.1, removed_asteroid.vel_y, asteroid2.points, ASTEROID_MEDIUM);
             array->asteroid_num++;
         }
-    }
-}
-
-void display_asteroid_array(SDL_Renderer *renderer, asteroid_array *array) {
-    for (int i = 0; i < array->asteroid_num; i++) {
-        display_polygon(renderer, array->asteroids[i].coord_x, array->asteroids[i].coord_y, array->asteroids[i].points, array->asteroids[i].point_num);
     }
 }

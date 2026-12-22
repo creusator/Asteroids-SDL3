@@ -1,11 +1,10 @@
 #include "projectile.h"
 
-projectile create_projectile(spaceship *ship, float speed, int damage){
+projectile create_projectile(spaceship *ship, float speed){
     projectile proj;
     proj.coord_x = ship->coord_x;
     proj.coord_y = ship->coord_y-30;
     proj.speed = speed;
-    proj.damage = damage;
     return proj;
 }
 
@@ -19,14 +18,6 @@ void update_projectile_array(projectile_array *array){
             proj.coord_y -= proj.speed;
             array->projectiles[i] = proj;
         }
-    }
-}
-
-void display_projectile_array(projectile_array *array, SDL_Renderer *renderer){
-    for (int i = 0; i < array->num_projectiles; i++) {
-        projectile proj = array->projectiles[i];
-        SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255); //blanc
-        SDL_RenderLine(renderer, proj.coord_x, proj.coord_y, proj.coord_x, proj.coord_y + proj.speed);
     }
 }
 

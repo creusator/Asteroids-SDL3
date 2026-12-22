@@ -1,7 +1,7 @@
 #ifndef INPUT_H
 #define INPUT_H
 
-#include <SDL3/SDL.h>
+#include <stdbool.h>
 
 typedef struct {
     bool key_left, key_right, key_up, key_down; //Direction key

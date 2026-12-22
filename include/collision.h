@@ -1,10 +1,10 @@
 #ifndef COLLISION_H
 #define COLLISION_H
 
-#include <SDL3/SDL.h>
 #include "asteroid.h"
 #include "spaceship.h"
 #include "projectile.h"
+#include <stdbool.h>
 
 void collide_asteroid(asteroid *asteroid, spaceship *spaceship);
 

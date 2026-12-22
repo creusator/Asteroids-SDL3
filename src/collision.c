@@ -1,6 +1,4 @@
 #include "collision.h"
-#include <SDL3/SDL_gamepad.h>
-#include <stdbool.h>
 
 void collide_asteroid(asteroid *asteroid, spaceship *spaceship) {
     float dx = asteroid->coord_x - spaceship->coord_x;
