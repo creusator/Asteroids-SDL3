@@ -1,6 +1,8 @@
 #include "game_logic.h"
 #include "collision.h"
+#include "constants.h"
 #include "input.h"
+#include "projectile.h"
 #include <stdint.h>
 #include <stdlib.h>
 
@@ -52,7 +54,7 @@ int update_game_logic(game_state* state, float dt){
             state->required_asteroid_tick = state->min_asteroid_tick;
         }
     }
-    if (state->input->key_shoot && state->projectile_tick >= 30) {
+    if (state->input->key_shoot && state->projectile_tick >= 30 && state->projectiles.num_projectiles < MAX_PROJECTILES) {
         state->projectile_tick = 0;
         state->projectiles.projectiles[state->projectiles.num_projectiles] = create_projectile(state->ship, PROJECTILE_SPEED);
         state->projectiles.num_projectiles++;
