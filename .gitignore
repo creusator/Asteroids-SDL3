@@ -1,0 +1,13 @@
+# Cache clangd
+.cache/
+
+# Compile commands
+compile_commands.json
+
+# Binaries
+asteroids
+run_tests
+
+# C temp files
+*.o
+*.d
