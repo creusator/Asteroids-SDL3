@@ -99,9 +99,8 @@ static void test_projectile_cooldown(void){
 static void test_asteroid_divison(void){
     game_state *game = init_game_logic(SEED);
 
-    game->asteroids.asteroids[0] = create_random_asteroid(0.0, 0.0, 0.0, 0.0);
+    game->asteroids.asteroids[0] = create_asteroid(0.0, 0.0, 0.0, 0.0, ASTEROID_LARGE);
     game->asteroids.asteroid_num = 1;
-    game->asteroids.asteroids[0].size = ASTEROID_LARGE;
 
     game->projectiles.projectiles[0] = create_projectile(game->ship, 0.0);
     game->projectiles.projectiles[0].coord_x = 0.0;
@@ -130,7 +129,7 @@ static void test_asteroid_array_limits(void){
     for (int i = 0; i < MAX_ASTEROIDS; i++)
         game->asteroids.asteroids[i] = create_random_asteroid(0.0, 0.0, 0.0, 0.0);
     game->asteroids.asteroid_num = MAX_ASTEROIDS;
-    game->asteroid_tick = game->required_asteroid_tick; //Request new asteroid
+    game->asteroid_spawn_timer = game->asteroid_spawn_interval; //Request new asteroid
 
     update_game_logic(game, DELTA);
     assert(game->asteroids.asteroid_num <= MAX_ASTEROIDS); //New asteroid didn't spawn due to array being full
@@ -146,7 +145,7 @@ static void test_projectile_array_limits(void){
     for (int i = 0; i < MAX_PROJECTILES; i++)
         game->projectiles.projectiles[i] = create_projectile(game->ship, 0.0);
     game->projectiles.num_projectiles = MAX_PROJECTILES;
-    game->projectile_tick = 30; //Request new projectile
+    game->shoot_cooldown = 0.0; //Request new projectile
     game->input->key_shoot = true;
 
     update_game_logic(game, DELTA);

@@ -8,6 +8,7 @@ typedef struct {
     float coord_x;
     float coord_y;
     float speed;
+    int lenght;
 } projectile;
 
 typedef struct {
@@ -17,7 +18,7 @@ typedef struct {
 
 projectile create_projectile(spaceship *ship, float speed);
 
-void update_projectile_array(projectile_array *array);
+void update_projectile_array(projectile_array *array, float dt);
 
 void destroy_projectile(projectile_array *array, int index);
 

@@ -145,6 +145,7 @@ SDL_AppResult SDL_AppIterate(void *appstate) {
     TTF_DrawRendererText(app->health_value, WINDOW_WIDTH - 100.0f, WINDOW_HEIGHT - WINDOW_HEIGHT/10.0);
 
     SDL_RenderPresent(app->renderer);
+    app->last_tick = now;
     return SDL_APP_CONTINUE;
 }
 

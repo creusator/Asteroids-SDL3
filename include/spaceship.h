@@ -17,7 +17,7 @@ spaceship* create_spaceship(float x, float y, float* points, int point_num, int 
 
 spaceship* create_default_spaceship(float x, float y, int width);
 
-void update_spaceship(spaceship *ship, bool key_left, bool key_right, bool key_up, bool key_down);
+void update_spaceship(spaceship *ship, bool key_left, bool key_right, bool key_up, bool key_down, float dt);
 
 void free_spaceship(spaceship *ship);
 

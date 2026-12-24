@@ -11,11 +11,11 @@ typedef struct {
     spaceship* ship;
 
     asteroid_array asteroids;
-    int asteroid_tick;
-    float required_asteroid_tick;
-    float min_asteroid_tick;
+    float asteroid_spawn_timer;
+    float asteroid_spawn_interval;
+    float min_asteroid_spawn_interval;
     input_state* input;
-    int projectile_tick;
+    float shoot_cooldown;
     projectile_array projectiles;
 
     int score;

@@ -25,13 +25,13 @@ typedef struct{
     int asteroid_num; //taille effective
 } asteroid_array;
 
-asteroid create_asteroid(float x, float y, float vel_x, float vel_y, float* points, asteroid_size size);
+asteroid create_asteroid(float x, float y, float vel_x, float vel_y, asteroid_size size);
 
 asteroid create_random_asteroid(float x, float y, float vel_x, float vel_y);
 
-void move_asteroid(asteroid *asteroid);
+void move_asteroid(asteroid *asteroid, float dt);
 
-void move_asteroid_array(asteroid_array *array);
+void move_asteroid_array(asteroid_array *array, float dt);
 
 void wrap_asteroid(asteroid *asteroid);
 

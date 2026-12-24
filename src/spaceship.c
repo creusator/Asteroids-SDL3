@@ -23,18 +23,18 @@ spaceship* create_default_spaceship(float x, float y, int width) {
     return create_spaceship(x, y, default_shape, 6, width, 3);
 }
 
-void update_spaceship(spaceship *ship, bool key_left, bool key_right, bool key_up, bool key_down) {
+void update_spaceship(spaceship *ship, bool key_left, bool key_right, bool key_up, bool key_down, float dt) {
     if (key_left) {
-        ship->coord_x -= ship->speed;
+        ship->coord_x -= ship->speed * dt;
     }
     if (key_right) {
-        ship->coord_x += ship->speed;
+        ship->coord_x += ship->speed * dt;
     }
     if (key_up) {
-        ship->coord_y -= ship->speed;
+        ship->coord_y -= ship->speed * dt;
     }
     if (key_down) {
-        ship->coord_y += ship->speed;
+        ship->coord_y += ship->speed * dt;
     }
     //TODO : refaire les limites relativement a la forme du vaisseau (pas de magic numbers)
     if (ship->coord_x-20 < 0) {
